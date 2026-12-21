@@ -87,6 +87,7 @@ export default function EditorPanel() {
   const textareaRef = useRef(null);
   const fileInputRef = useRef(null);
   const toolbarRef = useRef(null);
+  const exportMenuRef = useRef(null);
   const typingTimerRef = useRef(null);
   const snapshotBeforeTypingRef = useRef(text);
 
@@ -98,7 +99,9 @@ export default function EditorPanel() {
 
   useEffect(() => {
     const handleClickOutside = (e) => {
-      if (toolbarRef.current && !toolbarRef.current.contains(e.target)) {
+      const inToolbar = toolbarRef.current && toolbarRef.current.contains(e.target);
+      const inExport = exportMenuRef.current && exportMenuRef.current.contains(e.target);
+      if (!inToolbar && !inExport) {
         setOpenMenu(null);
       }
     };
@@ -1087,7 +1090,7 @@ export default function EditorPanel() {
             <span className="hidden sm:inline">{t.editor.copyReport}</span>
           </button>
 
-          <div className="relative">
+          <div ref={exportMenuRef} className="relative">
             <button
               type="button"
               onClick={() => setOpenMenu(openMenu === 'export' ? null : 'export')}
